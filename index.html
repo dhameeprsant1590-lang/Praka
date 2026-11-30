@@ -5,21 +5,27 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#10251f">
   <title>Praka — Neon Table</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js" defer></script>
-  <script src="game.js" defer></script>
+  <style>
+:root{--ink:#eaf3eb;--muted:#a6b8aa;--faint:#778d7d;--felt:#15362d;--felt-deep:#0d2922;--line:#ffffff18;--gold:#e2c17b;--cream:#fff9ec;--red:#e94e59;--blue:#4287df;--green:#35a878;--yellow:#e8b947;--shadow:0 22px 70px #06110d8a}
+*{box-sizing:border-box}html{min-width:320px;background:#0c1d18}body{min-height:100vh;margin:0;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -30%,#24483a 0,#142b23 45%,#0c1d18 100%);overflow-x:hidden}.ambient{position:fixed;width:34rem;height:34rem;border-radius:50%;filter:blur(100px);opacity:.09;pointer-events:none;z-index:-1}.ambient-one{background:#e2c17b;left:-18rem;top:28%}.ambient-two{background:#298b71;right:-18rem;top:-10rem}.topbar{width:min(1120px,calc(100% - 36px));margin:auto;padding:24px 0;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none;letter-spacing:.12em}.brand-mark{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#f5d996,#cba85d);color:#18332a;font-weight:950;font-size:22px;box-shadow:0 5px 18px #050e0a55}.brand b,.brand small{display:block}.brand b{font-size:13px}.brand small{margin-top:3px;color:#9bb1a1;font-size:9px;letter-spacing:.22em}.top-actions{display:flex;align-items:center;gap:12px}.connection-pill{display:inline-flex;align-items:center;gap:8px;color:#b7cabc;font-size:12px}.connection-pill i{width:7px;height:7px;border-radius:50%;background:#83d4a6;box-shadow:0 0 10px #83d4a6}.page-shell{width:min(1050px,calc(100% - 36px));margin:28px auto 70px}.setup-screen{max-width:740px;margin:0 auto}.intro{text-align:center;margin:0 auto 34px;max-width:580px}.eyebrow{color:var(--gold);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.2em}.intro h1,.game-heading h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(42px,7vw,68px);line-height:1.02;letter-spacing:-.045em;font-weight:500;margin:12px 0;color:#fff9ec}.intro h1 em{color:var(--gold);font-weight:500}.intro p{max-width:470px;margin:14px auto 0;color:#b2c5b5;font-size:15px;line-height:1.7}.mode-tabs{display:flex;gap:5px;margin:0 auto 14px;padding:5px;width:max-content;border:1px solid #ffffff15;border-radius:999px;background:#07181270}.mode-tab{border:0;border-radius:999px;padding:11px 20px;background:transparent;color:#a9bcad;font:700 12px system-ui,sans-serif;cursor:pointer}.mode-tab.active{background:#e9d39e;color:#1c382e;box-shadow:0 4px 15px #050e0a35}.setup-card{padding:clamp(20px,4vw,32px);border:1px solid #ffffff20;border-radius:24px;background:linear-gradient(145deg,#1d4035f0,#112e26f5);box-shadow:var(--shadow),inset 0 1px #ffffff12}.section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:23px}.section-heading h2{font-family:Georgia,serif;font-weight:500;font-size:28px;margin:7px 0 0;color:#fff9ec}.section-icon{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;color:#17392d;background:#e7cd8d;font-size:24px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:grid;gap:8px;color:#d7e2d8;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}.field select,.join-row input{width:100%;height:45px;border:1px solid #ffffff22;border-radius:11px;padding:0 13px;background:#102a23;color:#f4f4e9;font:500 14px system-ui,sans-serif;letter-spacing:normal;text-transform:none;outline:none}.field select:focus,.join-row input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e2c17b20}.seat-list{display:grid;gap:9px;margin:18px 0}.seat-row{display:grid;grid-template-columns:38px 1fr minmax(130px,.8fr);gap:11px;align-items:center;padding:10px 12px;border:1px solid #ffffff12;border-radius:13px;background:#ffffff06}.seat-avatar{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#e8d39f;color:#20392f;font-weight:900}.seat-row input{min-width:0;border:0;background:transparent;color:#f4f3e9;font:600 13px system-ui,sans-serif;outline:none}.seat-row select{height:35px;border:1px solid #ffffff18;border-radius:8px;background:#102a23;color:#dce7dc;font:500 12px system-ui,sans-serif}.button{min-height:43px;border:1px solid transparent;border-radius:11px;padding:0 17px;color:#eaf3eb;font:800 11px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:transform .16s,filter .16s,box-shadow .16s}.button:hover{transform:translateY(-2px);filter:brightness(1.08)}.button:disabled{opacity:.5;cursor:not-allowed;transform:none}.button-primary{background:linear-gradient(145deg,#f1d99d,#d1b16a);color:#20382e;box-shadow:0 8px 20px #080f0b4a}.button-primary span{margin-left:8px;font-size:17px}.button-secondary{border-color:#ffffff20;background:#ffffff0b;color:#eff3e9}.button-quiet{min-height:35px;padding:0 12px;background:#ffffff0b;border-color:#ffffff18;font-size:10px}.button-wide{width:100%;min-height:49px}.fine-print{margin:14px 0 0;color:#9cb0a1;font-size:11px;line-height:1.65}.online-copy{margin:-9px 0 19px;color:#b6c9b9;font-size:13px;line-height:1.65}.online-actions{display:grid;gap:11px;margin-top:20px}.join-row{display:flex;gap:9px}.join-row input{text-transform:uppercase;letter-spacing:.16em;font-weight:800}.join-row input::placeholder{color:#789083}.room-lobby{margin-top:18px;padding:17px;border-radius:14px;background:#0b241d;border:1px solid #e2c17b55}.room-code-line{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}.room-code-line strong{font-size:22px;letter-spacing:.22em;color:#fff5d8}.room-lobby p{margin:12px 0 0;color:#b4c6b5;font-size:12px}.feature-row{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin:22px 0;color:#9db1a1;font-size:10px;letter-spacing:.04em}.game-screen{max-width:1050px;margin:0 auto}.game-heading{display:flex;align-items:end;justify-content:space-between;margin:0 0 18px}.game-heading h1{font-size:clamp(30px,5vw,44px);margin:8px 0 0}.game-stats{display:grid;justify-items:end;gap:3px;padding:9px 14px;border:1px solid #ffffff16;border-radius:12px;background:#ffffff08}.stat-label{font-size:8px;letter-spacing:.18em;color:#a6b8aa}.game-stats b{color:#fff2d3;font-size:17px}.table-shell{padding:9px;border:1px solid #d5c18d75;border-radius:26px;background:linear-gradient(135deg,#ead8a5,#90784c 30%,#e4d19e);box-shadow:0 30px 80px #040a0780}.table-felt{position:relative;overflow:hidden;min-height:570px;padding:22px clamp(14px,3vw,30px) 18px;border-radius:20px;background:radial-gradient(ellipse at 50% 45%,#1c4939 0,#15382e 52%,#102c24 100%);box-shadow:inset 0 0 0 1px #ffffff20,inset 0 15px 35px #081c1633}.table-felt::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;background-image:radial-gradient(#d8e6d6 0.45px,transparent .55px);background-size:5px 5px}.opponents{position:relative;z-index:1;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;min-height:100px}.opponent{min-width:115px;max-width:180px;padding:10px 12px;border:1px solid #ffffff16;border-radius:14px;background:#09251e88;text-align:center;transition:border-color .2s,transform .2s}.opponent.active{border-color:#f0d89b;transform:translateY(-2px);box-shadow:0 0 24px #edcf8530}.opponent-head{display:flex;align-items:center;justify-content:center;gap:7px;color:#e5eee2;font-size:11px;font-weight:800}.avatar-dot{width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:#e7d29a;color:#20382e;font-size:10px}.opponent-kind{margin-left:3px;color:#a9bead;font-size:8px;font-weight:600;text-transform:uppercase;letter-spacing:.12em}.opponent-cards{display:flex;justify-content:center;margin-top:10px;height:29px}.mini-back{width:19px;height:28px;margin-left:-8px;border:1px solid #f1e4bf;border-radius:5px;background:repeating-linear-gradient(135deg,#28483d 0 3px,#19372e 3px 6px);box-shadow:0 2px 4px #0005}.mini-back:first-child{margin-left:0}.more-cards{align-self:center;margin-left:6px;color:#bed0be;font-size:9px}.play-area{position:relative;z-index:1;min-height:280px;display:grid;grid-template-columns:90px 100px minmax(180px,1fr);gap:12px;align-items:center;max-width:700px;margin:6px auto 10px}.pile-stack,.discard-stack{display:grid;justify-items:center;gap:8px}.pile-caption{color:#b5c7b4;font-size:8px;font-weight:800;letter-spacing:.17em}.playing-card{position:relative;width:82px;height:121px;flex:none;overflow:hidden;border:1px solid #fffdf0;border-radius:12px;background:var(--cream);color:#173529;box-shadow:0 12px 22px #07150f83,inset 0 0 0 2px #fff6;user-select:none}.card-face{display:grid;place-items:center;padding:9px}.card-face::before{content:"";position:absolute;inset:12% 17%;border-radius:50%;transform:rotate(-28deg);background:#fff9;box-shadow:0 1px 2px #17261c25}.card-face.red{background:linear-gradient(145deg,#ff6870,#c93645)}.card-face.blue{background:linear-gradient(145deg,#71b5ff,#2865bb)}.card-face.green{background:linear-gradient(145deg,#68d1a2,#27845e)}.card-face.yellow{background:linear-gradient(145deg,#ffe08a,#c89224)}.card-face.wild{background:conic-gradient(from 45deg,#3e82d8 0 25%,#38a879 25% 50%,#e5b53d 50% 75%,#dd4b56 75%)}.card-face.draw4{background:conic-gradient(from 45deg,#3e82d8 0 25%,#38a879 25% 50%,#e5b53d 50% 75%,#dd4b56 75%)}.card-corner{position:absolute;z-index:2;left:8px;top:6px;color:#fff;font-size:11px;font-weight:950;text-shadow:0 1px 3px #0008}.card-corner.bottom{top:auto;left:auto;right:8px;bottom:6px;transform:rotate(180deg)}.card-symbol{position:relative;z-index:1;color:#173529;font-size:32px;font-weight:950;line-height:1;text-shadow:0 1px #fff9}.card-face.red .card-symbol,.card-face.blue .card-symbol,.card-face.wild .card-symbol,.card-face.draw4 .card-symbol{color:#fff;text-shadow:0 2px 4px #0005}.card-face.yellow .card-symbol,.card-face.green .card-symbol{color:#18382c}.card-face .card-type{position:absolute;z-index:2;bottom:18px;color:#19372d;font-size:6px;font-weight:950;letter-spacing:.08em}.card-face.red .card-type,.card-face.blue .card-type,.card-face.wild .card-type,.card-face.draw4 .card-type{color:white}.card-back{display:grid;place-items:center;gap:6px;border:2px solid #f4e6c2;background:repeating-linear-gradient(135deg,#2b5143 0 7px,#1a3d32 7px 14px);color:#f2dfa9;cursor:pointer}.back-orbit{width:47px;height:47px;display:grid;place-items:center;border:1px solid #e4cf91;border-radius:50%;font-family:Georgia,serif;font-size:26px;font-weight:900;box-shadow:0 0 0 5px #e4cf9122}.card-back small{font-size:7px;letter-spacing:.2em}.discard-stack #discard-pile{min-height:121px}.discard-stack .playing-card{animation:card-land .28s ease-out}.active-color-label{display:block;color:#b5c7b4;font-size:8px;font-weight:800;letter-spacing:.18em}.active-color-chip{display:block;width:40px;height:6px;margin:8px auto 13px;border-radius:99px;background:var(--gold);box-shadow:0 0 15px currentColor}.active-color-chip.red{background:var(--red);color:var(--red)}.active-color-chip.blue{background:var(--blue);color:var(--blue)}.active-color-chip.green{background:var(--green);color:var(--green)}.active-color-chip.yellow{background:var(--yellow);color:var(--yellow)}.table-center{text-align:center}.turn-indicator{display:inline-flex;align-items:center;padding:8px 14px;border:1px solid #e7d19955;border-radius:999px;background:#08261f88;color:#fff1d2;font-size:9px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}.table-center p{max-width:280px;min-height:34px;margin:10px auto 0;color:#c0d1bf;font-size:11px;line-height:1.55}.hand-header{position:relative;z-index:1;display:flex;align-items:end;justify-content:space-between;margin:6px 4px 8px;padding-top:15px;border-top:1px solid #ffffff1b}.hand-header h2{margin:5px 0 0;color:#fff8e9;font-family:Georgia,serif;font-size:21px;font-weight:500}.hand-count{color:#b5c7b4;font-size:10px}.player-hand{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:center;min-height:146px;padding:14px 12px 5px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#d7c18a55 transparent}.hand-card{width:76px;height:112px;margin-left:-30px;border:0;padding:0;background:transparent;cursor:pointer;transition:transform .18s,filter .18s;filter:drop-shadow(0 7px 9px #06130e88);flex:none}.hand-card:first-child{margin-left:0}.hand-card .playing-card{width:76px;height:112px;transition:transform .18s,box-shadow .18s}.hand-card:hover,.hand-card:focus-visible{z-index:10;transform:translateY(-18px) rotate(-2deg);outline:none}.hand-card.illegal{filter:grayscale(.75) brightness(.68);cursor:not-allowed}.hand-card.legal{filter:drop-shadow(0 7px 10px #02090799)}.hand-card.legal .playing-card{box-shadow:0 12px 25px #020907aa,inset 0 0 0 2px #fff8}.hand-card.legal:hover .playing-card{box-shadow:0 12px 25px #020907aa,0 0 0 2px #f5d994}.action-row{position:relative;z-index:1;display:flex;justify-content:center;gap:10px;min-height:46px;padding-top:6px}.button-uno{background:#efc64f;color:#26372c;box-shadow:0 6px 18px #e4bd5640}.button-uno span{margin-left:5px}.table-footer{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 0;color:#a4b8a7;font-size:10px}.text-button{border:0;background:transparent;color:#ead6a2;font:800 10px system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.modal-backdrop{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:#06130edb;backdrop-filter:blur(10px)}.modal-backdrop[hidden]{display:none}.modal-card{width:min(420px,100%);padding:30px;border:1px solid #e2c17b77;border-radius:22px;background:linear-gradient(145deg,#214538,#102b23);box-shadow:0 30px 90px #0009;text-align:center}.modal-icon{display:grid;place-items:center;width:55px;height:55px;margin:0 auto 18px;border-radius:18px;background:#e7d29a;color:#1d3b2f;font-size:27px}.modal-card h2{margin:9px 0;color:#fff7df;font:500 30px Georgia,serif}.modal-card p{margin:0 auto 21px;max-width:320px;color:#b8cbbb;font-size:13px;line-height:1.65}.color-options{display:flex;justify-content:center;gap:13px}.color-choice{width:54px;height:54px;border:3px solid #fff8;border-radius:50%;cursor:pointer;box-shadow:0 5px 15px #0005;transition:transform .15s}.color-choice:hover{transform:scale(1.12)}.color-choice.red{background:var(--red)}.color-choice.blue{background:var(--blue)}.color-choice.green{background:var(--green)}.color-choice.yellow{background:var(--yellow)}.toast{position:fixed;left:50%;bottom:24px;z-index:40;transform:translate(-50%,20px);opacity:0;padding:11px 16px;border:1px solid #ffffff22;border-radius:99px;background:#102b23;color:#f8eed2;font-size:12px;pointer-events:none;transition:opacity .2s,transform .2s}.toast.show{opacity:1;transform:translate(-50%,0)}.rules-dialog{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(490px,calc(100% - 30px));padding:30px;border:1px solid #e2c17b77;border-radius:22px;background:#17392e;color:#eaf3eb;box-shadow:0 30px 90px #0009}.rules-dialog::backdrop{background:#06130edb;backdrop-filter:blur(8px)}.rules-dialog h2{font:500 28px Georgia,serif;color:#fff6df}.rules-dialog li{margin:12px 0;color:#bfd0c0;font-size:13px;line-height:1.6}.dialog-close{position:absolute;right:15px;top:12px;border:0;background:none;color:#ecdfbb;font-size:26px;cursor:pointer}[hidden]{display:none!important}@keyframes card-land{from{transform:translateY(-16px) rotate(5deg);opacity:.4}to{transform:translateY(0) rotate(0);opacity:1}}
+@media(max-width:700px){.topbar{padding:16px 0}.page-shell{margin:18px auto 36px}.intro{margin-bottom:24px}.table-felt{min-height:540px;padding:17px 12px 14px}.opponents{gap:8px;min-height:85px}.opponent{min-width:92px;padding:8px}.play-area{grid-template-columns:72px 78px minmax(100px,1fr);gap:7px;min-height:230px}.playing-card{width:67px;height:100px}.discard-stack #discard-pile{min-height:100px}.hand-card{width:67px;height:100px;margin-left:-38px}.hand-card .playing-card{width:67px;height:100px}.player-hand{justify-content:flex-start;padding-left:max(12px,calc((100% - 220px)/2))}.card-symbol{font-size:27px}.table-center p{font-size:10px}.pile-caption{font-size:7px}.feature-row{gap:10px;font-size:9px}}
+@media(max-width:430px){.topbar,.page-shell{width:calc(100% - 24px)}.connection-pill{max-width:145px;font-size:10px}.form-grid{gap:9px}.seat-row{grid-template-columns:32px minmax(70px,1fr) minmax(105px,.9fr);gap:7px;padding:8px}.seat-avatar{width:30px;height:30px}.game-heading h1{font-size:28px}.game-stats{padding:7px 10px}.table-shell{padding:5px;border-radius:19px}.table-felt{padding:13px 8px 12px;border-radius:15px}.opponent{min-width:80px}.opponent-kind{display:none}.play-area{grid-template-columns:60px 65px minmax(92px,1fr);gap:5px;min-height:210px}.playing-card{width:58px;height:88px}.discard-stack #discard-pile{min-height:88px}.hand-card{width:61px;height:92px;margin-left:-41px}.hand-card .playing-card{width:61px;height:92px}.card-symbol{font-size:23px}.pile-caption{letter-spacing:.1em}.modal-card{padding:24px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+.online-copy strong{color:#fff0cb}.card-back:disabled{opacity:.55;cursor:not-allowed}.hand-card:focus-visible .playing-card{outline:3px solid #f0d28d;outline-offset:3px}
+
+  </style>
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="topbar">
     <a class="brand" href="#" aria-label="Praka home"><span class="brand-mark">P</span><span><b>PRAKA</b><small>NEON TABLE</small></span></a>
-    <div class="top-actions"><span class="connection-pill"><i></i><span id="connection-status">Ready to play</span></span><button class="button button-quiet" id="back-to-menu" hidden>New game</button></div>
+    <div class="top-actions"><span class="connection-pill">LOCAL TABLE · ONE DEVICE</span><button class="button button-quiet" id="back-to-menu" hidden>New game</button></div>
   </header>
 
   <main class="page-shell">
     <section id="setup-screen" class="setup-screen">
       <div class="intro"><div class="eyebrow">A little luck. A lot of nerve.</div><h1>Play your <em>way.</em></h1><p>Build a table with friends and clever bots, then make your last card count.</p></div>
-      <div class="mode-tabs" role="tablist" aria-label="Game mode"><button class="mode-tab active" data-mode-tab="local" role="tab" aria-selected="true">Local table</button><button class="mode-tab" data-mode-tab="online" role="tab" aria-selected="false">Online friend</button></div>
       <section id="local-panel" class="setup-card">
         <div class="section-heading"><div><div class="eyebrow">Pass the phone</div><h2>Set up your table</h2></div><span class="section-icon">♠</span></div>
         <div class="form-grid"><label class="field"><span>Players</span><select id="local-player-count"><option value="2">2 seats</option><option value="3">3 seats</option><option value="4" selected>4 seats</option></select></label><label class="field"><span>Bot skill</span><select id="local-difficulty"><option value="easy">Easy</option><option value="normal" selected>Balanced</option><option value="expert">Sharp</option></select></label></div>
@@ -27,19 +33,11 @@
         <button id="start-local" class="button button-primary button-wide">Deal the cards <span>→</span></button>
         <p class="fine-print">Local friends take turns on the same device. A privacy screen hides each hand between turns.</p>
       </section>
-      <section id="online-panel" class="setup-card" hidden>
-        <div class="section-heading"><div><div class="eyebrow">Bring a friend in</div><h2>Play online</h2></div><span class="section-icon">⌁</span></div>
-        <p class="online-copy">Create a room code and send it directly to a friend. You can fill the other seats with bots.</p>
-        <div class="form-grid"><label class="field"><span>Table size</span><select id="online-player-count"><option value="2">2 seats</option><option value="3" selected>3 seats</option><option value="4">4 seats</option></select></label><label class="field"><span>Bot skill</span><select id="online-difficulty"><option value="easy">Easy</option><option value="normal" selected>Balanced</option><option value="expert">Sharp</option></select></label></div>
-        <div class="online-actions"><button id="create-room" class="button button-primary">Create room</button><div class="join-row"><input id="room-code-input" maxlength="8" autocomplete="off" placeholder="ROOM CODE" aria-label="Room code"><button id="join-room" class="button button-secondary">Join</button></div></div>
-        <div id="room-lobby" class="room-lobby" hidden><span class="eyebrow">Share this code with your friend</span><div class="room-code-line"><strong id="room-code-display"></strong><button id="copy-room-code" class="button button-secondary">Copy</button></div><p id="room-lobby-status">Waiting for your friend to join…</p></div>
-        <p class="fine-print">Online play uses a peer-to-peer connection. Both players need internet and should open the game over HTTPS.</p>
-      </section>
-      <div class="feature-row"><span>✦ Freshly shuffled</span><span>✦ 2–4 players</span><span>✦ No account needed</span></div>
+      <div class="feature-row"><span>✦ Freshly shuffled</span><span>✦ 2–4 players</span><span>✦ Play on one device</span></div>
     </section>
 
     <section id="game-screen" class="game-screen" hidden>
-      <div class="game-heading"><div><div class="eyebrow" id="game-mode-label">LOCAL TABLE</div><h1 id="game-title">The table is yours.</h1></div><div class="game-stats"><span class="stat-label">DRAW PILE</span><b id="deck-count">0</b></div></div>
+      <div class="game-heading"><div><div class="eyebrow" id="game-mode-label">LOCAL MULTIPLAYER</div><h1 id="game-title">The table is yours.</h1></div><div class="game-stats"><span class="stat-label">DRAW PILE</span><b id="deck-count">0</b></div></div>
       <div class="table-shell"><div class="table-felt">
         <div id="opponents" class="opponents"></div>
         <div class="play-area">
@@ -60,5 +58,304 @@
   <div id="result-overlay" class="modal-backdrop" hidden><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="result-title"><span class="modal-icon">✧</span><div class="eyebrow">Round complete</div><h2 id="result-title">A beautiful finish.</h2><p id="result-copy"></p><button id="play-again" class="button button-primary button-wide">Play again</button></section></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <dialog id="rules-dialog" class="rules-dialog"><button id="close-rules" class="dialog-close" aria-label="Close rules">×</button><div class="eyebrow">Quick rules</div><h2>Keep the colors moving.</h2><ul><li>Play a card matching the active color or symbol. Wild cards can be played at any time.</li><li>Draw two and draw four make the next player draw and lose their turn. Penalty stacking is off.</li><li>A wild draw four is only legal when you have no card matching the active color.</li><li>After drawing, you may play that card if it fits, or pass. Empty your hand to win.</li><li>UNO is called automatically when you’re down to one card.</li></ul></dialog>
+  <script>
+(() => {
+  'use strict';
+  const COLORS = ['red', 'blue', 'green', 'yellow'];
+  const BOT_NAMES = ['Milo', 'Nova', 'Juno'];
+  const ACTIONS = ['skip', 'reverse', 'draw2'];
+  const $ = id => document.getElementById(id);
+  const state = {
+    players: [], deck: [], discard: [], current: 0, direction: 1, activeColor: 'red',
+    drawnId: null, revealed: true, gameOver: false, mode: 'local', difficulty: 'normal',
+    botTimer: null, gameToken: 0, turnSerial: 0, pendingCardId: null, toastTimer: null,
+    message: 'Choose a card that matches the color or symbol.',
+  };
+  const safeStorage = {
+    get(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } },
+    set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* Private browsing may disable storage. */ } },
+  };
+  const stats = safeStorage.get('praka_scores', { wins: 0, streak: 0 });
+  let displayHandIndex = 0;
+
+  function showToast(message) {
+    const toast = $('toast'); toast.textContent = message; toast.classList.add('show');
+    clearTimeout(state.toastTimer); state.toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+  function buildSeatRows() {
+    const count = Number($('local-player-count').value), root = $('local-seats');
+    const previous = [...root.querySelectorAll('.seat-row')].map(row => ({ type: row.querySelector('.seat-type').value, name: row.querySelector('.seat-name').value }));
+    root.replaceChildren();
+    for (let i = 1; i < count; i++) {
+      const row = document.createElement('div'); row.className = 'seat-row';
+      const avatar = document.createElement('span'); avatar.className = 'seat-avatar'; avatar.textContent = i;
+      const name = document.createElement('input'); name.className = 'seat-name'; name.maxLength = 18; name.value = previous[i - 1]?.name || (previous[i - 1]?.type === 'human' ? `Friend ${i}` : BOT_NAMES[(i - 1) % BOT_NAMES.length]); name.setAttribute('aria-label', `Player ${i + 1} name`);
+      const type = document.createElement('select'); type.className = 'seat-type'; type.setAttribute('aria-label', `Player ${i + 1} type`);
+      type.innerHTML = '<option value="bot">Bot</option><option value="human">Friend</option>'; type.value = previous[i - 1]?.type || (i === 1 ? 'bot' : 'bot');
+      type.addEventListener('change', () => { if (type.value === 'human' && !name.value.startsWith('Friend')) name.value = `Friend ${i}`; if (type.value === 'bot' && name.value.startsWith('Friend')) name.value = BOT_NAMES[(i - 1) % BOT_NAMES.length]; });
+      row.append(avatar, name, type); root.append(row);
+    }
+  }
+  function createDeck() {
+    let id = 0; const deck = [];
+    const add = (color, value) => deck.push({ id: ++id, color, value });
+    for (const color of COLORS) {
+      add(color, '0');
+      for (let n = 1; n <= 9; n++) { add(color, String(n)); add(color, String(n)); }
+      for (const action of ACTIONS) { add(color, action); add(color, action); }
+    }
+    for (let i = 0; i < 4; i++) { add('wild', 'wild'); add('wild', 'draw4'); }
+    return shuffle(deck);
+  }
+  function shuffle(list) {
+    for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+    return list;
+  }
+  function deal(players, difficulty) {
+    clearTimeout(state.botTimer); state.gameToken++; state.turnSerial++;
+    state.players = players.map((player, index) => ({ ...player, id: index, hand: [], handCount: 0 }));
+    state.deck = createDeck(); state.discard = []; state.current = 0; state.direction = 1; state.drawnId = null;
+    state.revealed = true; state.gameOver = false; state.mode = 'local'; state.difficulty = difficulty;
+    state.pendingCardId = null;
+    for (let card = 0; card < 7; card++) state.players.forEach(player => player.hand.push(state.deck.pop()));
+    state.players.forEach(player => { player.handCount = player.hand.length; });
+    const opening = state.deck.findIndex(card => card.color !== 'wild' && !ACTIONS.includes(card.value));
+    state.discard.push(state.deck.splice(opening, 1)[0]); state.activeColor = state.discard[0].color;
+    state.message = `${state.players[0].name}, the first move is yours.`;
+    $('setup-screen').hidden = true; $('game-screen').hidden = false; $('back-to-menu').hidden = false;
+    $('game-mode-label').textContent = 'LOCAL MULTIPLAYER';
+    $('game-title').textContent = 'The table is yours.';
+    render();
+  }
+  function playerIsBot(index) { return state.players[index]?.type === 'bot'; }
+  function isLocalTurn() { return !state.gameOver && state.players[state.current]?.type === 'human'; }
+  function currentPlayer() { return state.players[state.current]; }
+  function handCount(player) { return player.handCount ?? player.hand.length; }
+  function playable(card, player) {
+    if (!card || !player) return false;
+    if (card.color === 'wild') {
+      if (card.value === 'draw4' && player.hand.some(item => item.color === state.activeColor)) return false;
+      return true;
+    }
+    return card.color === state.activeColor || card.value === state.discard.at(-1)?.value;
+  }
+  function legalHand(player) {
+    if (!player) return [];
+    return player.hand.filter(card => (!state.drawnId || card.id === state.drawnId) && playable(card, player));
+  }
+  function refillDeck() {
+    if (state.deck.length) return true;
+    if (state.discard.length <= 1) return false;
+    const top = state.discard.pop(); state.deck = shuffle(state.discard); state.discard = [top];
+    return state.deck.length > 0;
+  }
+  function drawOne(player) { if (!refillDeck()) return null; const card = state.deck.pop(); player.hand.push(card); player.handCount = player.hand.length; return card; }
+  function drawMany(player, amount) { for (let i = 0; i < amount; i++) if (!drawOne(player)) break; }
+  function renderCard(card, face = true) {
+    const value = card.value;
+    const label = value === 'draw4' ? '+4' : value === 'draw2' ? '+2' : value === 'reverse' ? '↺' : value === 'skip' ? '⊘' : value === 'wild' ? '✦' : value;
+    const symbol = value === 'draw4' ? '+4' : value === 'draw2' ? '+2' : value === 'reverse' ? '↻' : value === 'skip' ? '⊘' : value === 'wild' ? '✦' : value;
+    const type = value === 'draw4' ? 'WILD DRAW FOUR' : value === 'draw2' ? 'DRAW TWO' : value === 'reverse' ? 'REVERSE' : value === 'skip' ? 'SKIP' : value === 'wild' ? 'WILD' : '';
+    const className = value === 'draw4' ? 'draw4' : card.color;
+    return `<span class="playing-card card-face ${className}"><span class="card-corner">${label}</span><span class="card-symbol">${symbol}</span>${type ? `<span class="card-type">${type}</span>` : ''}<span class="card-corner bottom">${label}</span></span>`;
+  }
+  function makeOpponent(player, index, active) {
+    const card = document.createElement('div'); card.className = `opponent${active ? ' active' : ''}`;
+    const head = document.createElement('div'); head.className = 'opponent-head';
+    const avatar = document.createElement('span'); avatar.className = 'avatar-dot'; avatar.textContent = player.type === 'bot' ? '✦' : player.name.slice(0, 1).toUpperCase();
+    const name = document.createElement('span'); name.textContent = player.name;
+    const kind = document.createElement('small'); kind.className = 'opponent-kind'; kind.textContent = player.type === 'bot' ? 'BOT' : 'PLAYER';
+    head.append(avatar, name, kind); card.append(head);
+    const backs = document.createElement('div'); backs.className = 'opponent-cards';
+    const n = handCount(player), shown = Math.min(n, 7);
+    for (let i = 0; i < shown; i++) { const back = document.createElement('span'); back.className = 'mini-back'; backs.append(back); }
+    if (n > shown) { const more = document.createElement('small'); more.className = 'more-cards'; more.textContent = `+${n - shown}`; backs.append(more); }
+    card.append(backs); return card;
+  }
+  function render() {
+    if (!state.players.length) return;
+    const current = currentPlayer(), currentLocal = isLocalTurn();
+    const opponentRoot = $('opponents'); opponentRoot.replaceChildren();
+    state.players.forEach((player, index) => {
+      const isTheLocalHand = index === state.current && player.type === 'human';
+      const showAsOpponent = !isTheLocalHand;
+      if (showAsOpponent) opponentRoot.append(makeOpponent(player, index, index === state.current));
+    });
+    $('deck-count').textContent = state.deck.length;
+    const discard = state.discard.at(-1); $('discard-pile').innerHTML = renderCard(discard);
+    $('active-color-chip').className = `active-color-chip ${state.activeColor}`;
+    $('turn-indicator').textContent = current ? `${current.name.toUpperCase()}’S TURN` : 'TABLE READY';
+    $('game-message').textContent = state.message;
+    const handIndex = current?.type === 'human' ? state.current : state.players.findIndex(p => p.type === 'human');
+    displayHandIndex = handIndex;
+    const handPlayer = state.players[handIndex];
+    $('hand-owner-label').textContent = handPlayer?.type === 'remote' ? 'FRIEND’S HAND' : 'YOUR HAND';
+    $('hand-owner-name').textContent = handPlayer?.name || 'Your cards';
+    const handRoot = $('player-hand'); handRoot.replaceChildren();
+    const hand = handPlayer?.hand || [];
+    $('hand-count').textContent = `${handCount(handPlayer || { hand: [] })} ${handCount(handPlayer || { hand: [] }) === 1 ? 'card' : 'cards'}`;
+    const canAct = currentLocal && state.revealed && handIndex === state.current && handPlayer?.type !== 'bot';
+    const legalIds = new Set(legalHand(handPlayer).map(card => card.id));
+    hand.forEach(card => {
+      const button = document.createElement('button'); button.className = `hand-card ${legalIds.has(card.id) ? 'legal' : 'illegal'}`;
+      button.type = 'button'; button.disabled = !canAct || !legalIds.has(card.id); button.setAttribute('aria-label', `${card.color} ${card.value}`); button.innerHTML = renderCard(card);
+      button.addEventListener('click', () => requestPlay(card.id)); handRoot.append(button);
+    });
+    $('draw-pile').disabled = !canAct || legalHand(handPlayer).length > 0 || Boolean(state.drawnId);
+    $('draw-pile').setAttribute('aria-label', `Draw a card. ${state.deck.length} cards remain.`);
+    $('pass-turn').hidden = !canAct || !state.drawnId;
+    $('say-uno').hidden = !canAct || handCount(handPlayer || { hand: [] }) !== 1;
+    if (!state.gameOver && playerIsBot(state.current) && !state.botTimer && true) scheduleBot();
+  }
+  function requestPlay(cardId) {
+    if (!isLocalTurn() || !state.revealed) return;
+    const player = state.players[state.current], card = player?.hand.find(item => item.id === cardId);
+    if (!playable(card, player) || (state.drawnId && state.drawnId !== cardId)) return;
+    if (card.value === 'wild' || card.value === 'draw4') {
+      state.pendingCardId = cardId; $('color-overlay').hidden = false; return;
+    }
+    submitPlay(cardId, null);
+  }
+  function submitPlay(cardId, color) {
+    $('color-overlay').hidden = true;
+    applyPlay(state.current, cardId, color);
+  }
+  function applyPlay(playerIndex, cardId, chosenColor) {
+    if (state.gameOver || playerIndex !== state.current) return;
+    const player = state.players[playerIndex], cardIndex = player?.hand.findIndex(item => item.id === cardId) ?? -1;
+    if (cardIndex < 0) return;
+    const card = player.hand[cardIndex];
+    if (!playable(card, player) || (state.drawnId && state.drawnId !== cardId)) return;
+    if ((card.color === 'wild' || card.value === 'draw4') && !COLORS.includes(chosenColor)) return;
+    player.hand.splice(cardIndex, 1); player.handCount = player.hand.length; state.discard.push(card); state.drawnId = null;
+    state.activeColor = card.color === 'wild' ? chosenColor : card.color;
+    if (player.hand.length === 0) { finishGame(playerIndex); return; }
+    state.message = player.hand.length === 1 ? `${player.name} calls UNO automatically!` : `${player.name} played ${card.value === 'draw2' ? 'Draw Two' : card.value === 'draw4' ? 'Wild Draw Four' : card.value}.`;
+    if (player.hand.length === 1) showToast(`${player.name} calls UNO!`);
+    let next = playerIndex + state.direction;
+    if (card.value === 'reverse') {
+      if (state.players.length === 2) next = playerIndex;
+      else { state.direction *= -1; next = playerIndex + state.direction; }
+    } else if (card.value === 'skip') next = playerIndex + state.direction * 2;
+    else if (card.value === 'draw2' || card.value === 'draw4') {
+      const targetIndex = wrap(next); const target = state.players[targetIndex]; drawMany(target, card.value === 'draw2' ? 2 : 4);
+      state.message += ` ${target.name} draws ${card.value === 'draw2' ? 'two' : 'four'} and misses a turn.`;
+      next = targetIndex + state.direction;
+    }
+    startTurn(wrap(next));
+  }
+  function wrap(index) { const n = state.players.length; return ((index % n) + n) % n; }
+  function startTurn(index) {
+    state.current = index; state.turnSerial++; state.drawnId = null;
+    state.revealed = state.mode !== 'local' || state.players[index]?.type !== 'human' || index === 0;
+    if (state.players[index]?.type === 'human' && state.mode === 'local' && index > 0) {
+      $('pass-title').textContent = `Pass to ${state.players[index].name}`;
+      $('pass-copy').textContent = 'The previous hand is hidden. Tap when you are ready to see your cards.';
+      $('pass-overlay').hidden = false;
+    } else $('pass-overlay').hidden = true;
+    render();
+  }
+  function finishGame(winnerIndex) {
+    state.gameOver = true; clearTimeout(state.botTimer); state.botTimer = null;
+    const winner = state.players[winnerIndex];
+    state.message = `${winner.name} takes the round.`;
+    const localWinner = winnerIndex === 0;
+    if (localWinner) { stats.wins++; stats.streak++; safeStorage.set('praka_scores', stats); }
+    $('result-title').textContent = `${winner.name} wins!`;
+    $('result-copy').textContent = `${winner.name} played the last card and took the table.`;
+    $('result-overlay').hidden = false; render();
+  }
+  function requestDraw() {
+    if (!isLocalTurn() || !state.revealed) return;
+    const player = state.players[state.current];
+    if (legalHand(player).length || state.drawnId) return;
+    const card = drawOne(player);
+    if (!card) { state.message = 'The draw pile is empty. Pass the turn.'; state.drawnId = 'empty'; render(); $('pass-turn').hidden = false; return; }
+    state.drawnId = card.id;
+    state.message = playable(card, player) ? 'You drew a playable card. Play it or keep it and pass.' : 'No match. Keep the card and pass.';
+    render();
+  }
+  function requestPass() {
+    if (!isLocalTurn() || !state.revealed || !state.drawnId) return;
+    const player = state.players[state.current];
+    state.message = `${player.name} keeps the card and passes.`; startTurn(wrap(state.current + state.direction));
+  }
+  function chooseColor(color) {
+    const cardId = state.pendingCardId; state.pendingCardId = null;
+    if (cardId !== null) submitPlay(cardId, color);
+  }
+  function botColor(player) {
+    const counts = Object.fromEntries(COLORS.map(color => [color, player.hand.filter(card => card.color === color).length]));
+    return COLORS.reduce((best, color) => counts[color] > counts[best] ? color : best, COLORS[0]);
+  }
+  function botChoice(player) {
+    const cards = legalHand(player);
+    if (!cards.length) return null;
+    if (state.difficulty === 'easy') return cards[Math.floor(Math.random() * cards.length)];
+    const next = state.players[wrap(state.current + state.direction)];
+    const counts = Object.fromEntries(COLORS.map(color => [color, player.hand.filter(card => card.color === color).length]));
+    return cards.map(card => {
+      const remainingColorCount = card.color === 'wild' ? 0 : counts[card.color] - 1;
+      let score = remainingColorCount * 2 + (card.color === 'wild' ? -2 : 0);
+      if (/^\d$/.test(card.value)) score += Number(card.value) * .08;
+      if (card.value === 'draw2') score += 3 + (handCount(next) <= 2 ? 6 : 0);
+      if (card.value === 'skip') score += 2 + (handCount(next) <= 2 ? 6 : 0);
+      if (card.value === 'reverse') score += 1 + (handCount(next) <= 2 ? 5 : 0);
+      if (card.value === 'draw4') score += 4 + (handCount(next) <= 2 ? 7 : 0) - 2;
+      if (state.difficulty === 'normal') score += Math.random() * 1.6;
+      return { card, score };
+    }).sort((a, b) => b.score - a.score)[0].card;
+  }
+  function scheduleBot() {
+    const token = state.gameToken, serial = state.turnSerial;
+    state.botTimer = setTimeout(() => {
+      state.botTimer = null;
+      if (token !== state.gameToken || serial !== state.turnSerial || state.gameOver || !playerIsBot(state.current)) return;
+      const player = state.players[state.current], card = botChoice(player);
+      if (card) {
+        const color = card.color === 'wild' ? botColor(player) : null;
+        applyPlay(state.current, card.id, color);
+      } else {
+        const drawn = drawOne(player);
+        if (drawn && playable(drawn, player)) {
+          const color = drawn.color === 'wild' ? botColor(player) : null;
+          applyPlay(state.current, drawn.id, color);
+        } else { state.message = `${player.name} draws and passes.`; startTurn(wrap(state.current + state.direction)); }
+      }
+    }, state.difficulty === 'easy' ? 900 : 1200);
+  }
+  function requestReady() { state.revealed = true; $('pass-overlay').hidden = true; render(); }
+  function requestStartLocal() {
+    const count = Number($('local-player-count').value), players = [{ name: 'You', type: 'human' }];
+    $('local-seats').querySelectorAll('.seat-row').forEach((row, i) => {
+      const type = row.querySelector('.seat-type').value;
+      const fallback = type === 'bot' ? BOT_NAMES[i % BOT_NAMES.length] : `Friend ${i + 1}`;
+      players.push({ name: row.querySelector('.seat-name').value.trim().slice(0, 18) || fallback, type });
+    });
+    if (players.length !== count) return;
+    deal(players, 'local', $('local-difficulty').value);
+  }
+  function goToMenu() {
+    clearTimeout(state.botTimer); state.botTimer = null; state.gameToken++;
+    state.players = []; state.gameOver = false;
+    $('game-screen').hidden = true; $('setup-screen').hidden = false;
+    $('pass-overlay').hidden = true; $('color-overlay').hidden = true; $('result-overlay').hidden = true;
+  }
+
+  $('local-player-count').addEventListener('change', buildSeatRows);
+  $('start-local').addEventListener('click', requestStartLocal);
+  $('draw-pile').addEventListener('click', requestDraw);
+  $('pass-turn').addEventListener('click', requestPass);
+  $('ready-button').addEventListener('click', requestReady);
+  $('say-uno').addEventListener('click', () => showToast('UNO is called automatically.'));
+  document.querySelectorAll('.color-choice').forEach(button => button.addEventListener('click', () => chooseColor(button.dataset.color)));
+  $('back-to-menu').addEventListener('click', goToMenu);
+  $('play-again').addEventListener('click', goToMenu);
+  $('rules-button').addEventListener('click', () => $('rules-dialog').showModal());
+  $('close-rules').addEventListener('click', () => $('rules-dialog').close());
+  $('rules-dialog').addEventListener('click', event => { if (event.target === $('rules-dialog')) $('rules-dialog').close(); });
+  buildSeatRows();
+})();
+  </script>
 </body>
 </html>
